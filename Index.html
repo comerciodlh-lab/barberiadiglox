@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIGLOX BARBER — The Grooming Atelier | Barbería Premium</title>
+<meta name="description" content="DIGLOX BARBER — The Grooming Atelier. Donde la tradición del barbero clásico se fusiona con la precisión del diseño contemporáneo. Reserva tu turno.">
+<meta property="og:title" content="DIGLOX BARBER — The Grooming Atelier">
+<meta property="og:description" content="Not a haircut. A ritual. Barbería premium de precisión artesanal.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1585747860019-8901a572b6c8?w=1200&q=80">
+<meta name="theme-color" content="#080808">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #080808;
+  --bg-card: #111111;
+  --bg-deep: #0A0A0A;
+  --bg-darker: #0D0D0D;
+  --bg-card-alt: #1A1A1A;
+  --copper: #B8965A;
+  --copper-translucent: rgba(184, 150, 90, 0.25);
+  --copper-faint: rgba(184, 150, 90, 0.15);
+  --copper-ghost: rgba(184, 150, 90, 0.05);
+  --silver: #D9D9D9;
+  --text: #8A8A8A;
+  --white: #FFFFFF;
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.8;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--copper);
+  color: var(--bg);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ═══════════════════════════════════════════
+   CUSTOM CURSOR
+   ═══════════════════════════════════════════ */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--white);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.35s, border 0.35s, transform 0.35s;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+}
+
+.cursor-dot.hovering {
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 1.5px solid var(--copper);
+  mix-blend-mode: normal;
+}
+
+@media (max-width: 768px) {
+  .cursor-dot { display: none; }
+}
+
+/* ═══════════════════════════════════════════
+   UTILITY & TYPOGRAPHY
+   ═══════════════════════════════════════════ */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 60px);
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--copper);
+  text-align: center;
+  display: block;
+  margin-bottom: 40px;
+}
+
+.section-number {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--copper);
+  display: block;
+  margin-bottom: 24px;
+}
+
+.copper-line {
+  width: 60px;
+  height: 1px;
+  background: var(--copper);
+  margin: 40px auto;
+  display: block;
+}
+
+.copper-line-animated {
+  width: 100%;
+  height: 1px;
+  background: var(--copper-translucent);
+  margin: 0;
+  border: none;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1.4s linear;
+}
+
+.copper-line-animated.in-view {
+  transform: scaleX(1);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.30s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+.reveal-delay-4 { transition-delay: 0.60s; }
+.reveal-delay-5 { transition-delay: 0.75s; }
+.reveal-delay-6 { transition-delay: 0.90s; }
+
+/* ═══════════════════════════════════════════
+   LEATHER TEXTURE (subtle)
+   ═══════════════════════════════════════════ */
+.leather-texture {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.008) 2px,
+      rgba(255,255,255,0.008) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.005) 2px,
+      rgba(255,255,255,0.005) 4px
+    );
+}
+
+/* ═══════════════════════════════════════════
+   1. NAVIGATION
+   ═══════════════════════════════════════════ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 24px 0;
+  transition: background 0.3s ease, backdrop-filter 0.3s ease, padding 0.3s ease;
+}
+
+.nav.scrolled {
+  background: rgba(8, 8, 8, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 16px 0;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 60px);
+}
+
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.nav-logo-main {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: 0.15em;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.nav-logo-sub {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.5em;
+  color: var(--copper);
+  margin-top: 2px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--silver);
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a:hover {
+  color: var(--copper);
+}
+
+.nav-cta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--copper) !important;
+  border: 1px solid var(--copper);
+  padding: 10px 24px;
+  transition: background 0.3s, color 0.3s;
+  cursor: pointer;
+}
+
+.nav-cta:hover {
+  background: var(--copper);
+  color: var(--bg) !important;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+  background: none;
+  border: none;
+  padding: 8px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--white);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: var(--bg);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.mobile-menu.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: 36px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--silver);
+  transition: color 0.3s;
+}
+
+.mobile-menu a:hover {
+  color: var(--copper);
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu { display: flex; }
+}
+
+/* ═══════════════════════════════════════════
+   2. HERO
+   ═══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #080808 url('https://images.unsplash.com/photo-1585747860019-8901a572b6c8?w=1920&q=80') center/cover no-repeat;
+}
+
+/* ── VIDEO BACKGROUND ── */
+.hero-bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 0;
+  filter: brightness(0.55);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(8, 8, 8, 0.65);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 20px 120px;
+}
+
+.hero-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.6em;
+  color: var(--copper);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  display: block;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: clamp(42px, 8vw, 88px);
+  line-height: 0.95;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--text);
+  margin-bottom: 48px;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-outline {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--copper);
+  border: 1px solid var(--copper);
+  padding: 14px 36px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+  display: inline-block;
+}
+
+.btn-outline:hover {
+  background: var(--copper);
+  color: var(--bg);
+}
+
+.btn-solid {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--copper);
+  border: 1px solid var(--copper);
+  padding: 14px 36px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, opacity 0.3s;
+  display: inline-block;
+}
+
+.btn-solid:hover {
+  opacity: 0.85;
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--copper), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+.scroll-text {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.5em;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════
+   3. STATEMENT — Filosofía
+   ═══════════════════════════════════════════ */
+.statement {
+  padding: clamp(80px, 12vw, 160px) 0;
+  text-align: center;
+  position: relative;
+}
+
+.statement-quote {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+
+.statement-text {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 15px;
+  color: var(--text);
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.9;
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════════
+   4. SERVICIOS
+   ═══════════════════════════════════════════ */
+.servicios {
+  padding: clamp(80px, 12vw, 140px) 0;
+}
+
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--copper-faint);
+}
+
+@media (max-width: 900px) {
+  .servicios-grid { grid-template-columns: 1fr; }
+}
+
+.servicio-card {
+  background: var(--bg-card);
+  padding: clamp(28px, 4vw, 48px);
+  position: relative;
+  transition: border-left 0.3s;
+  border-left: 0px solid transparent;
+  cursor: default;
+}
+
+.servicio-card:hover {
+  border-left: 2px solid var(--copper);
+}
+
+.servicio-card:hover .servicio-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.servicio-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--copper);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.servicio-name {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 28px;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  line-height: 1.1;
+  text-align: left;
+}
+
+.servicio-desc {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  min-height: 44px;
+  text-align: left;
+}
+
+.servicio-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--copper-faint);
+  padding-top: 16px;
+}
+
+.servicio-price {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  color: var(--copper);
+}
+
+.servicio-arrow {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--copper);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+/* ═══════════════════════════════════════════
+   5. MAESTROS
+   ═══════════════════════════════════════════ */
+.maestros {
+  padding: clamp(80px, 12vw, 140px) 0;
+  background: var(--bg-darker);
+}
+
+.maestros-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--copper-faint);
+  margin-bottom: 48px;
+}
+
+@media (max-width: 900px) {
+  .maestros-grid { grid-template-columns: 1fr; }
+}
+
+.maestro-card {
+  background: var(--bg-darker);
+  padding: clamp(24px, 3vw, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.maestro-img {
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.2);
+  border: 1px solid var(--copper-faint);
+  margin-bottom: 24px;
+}
+
+.maestro-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: 0.12em;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.maestro-spec {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: var(--copper);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.maestro-exp {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.maestro-quote {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--text);
+  text-align: right;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 60px);
+}
+
+/* ═══════════════════════════════════════════
+   6. FILOSOFÍA
+   ═══════════════════════════════════════════ */
+.filosofia {
+  padding: clamp(80px, 12vw, 140px) 0;
+}
+
+.filosofia-inner {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .filosofia-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+.filosofia-list {
+  list-style: none;
+  margin-top: 32px;
+}
+
+.filosofia-list li {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--text);
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(184, 150, 90, 0.08);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.filosofia-list li::before {
+  content: '—';
+  color: var(--copper);
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+.filosofia-img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  filter: brightness(0.8);
+}
+
+.filosofia-cierre {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--white);
+  text-align: right;
+  margin-top: 32px;
+}
+
+/* ═══════════════════════════════════════════
+   7. NÚMEROS
+   ═══════════════════════════════════════════ */
+.numeros {
+  padding: clamp(80px, 12vw, 140px) 0;
+  background: var(--bg-deep);
+  position: relative;
+}
+
+.numeros::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 80px,
+      var(--copper-ghost) 80px,
+      var(--copper-ghost) 81px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 80px,
+      var(--copper-ghost) 80px,
+      var(--copper-ghost) 81px
+    );
+  pointer-events: none;
+}
+
+.numeros-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 600px) {
+  .numeros-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+.numero-val {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: clamp(48px, 8vw, 72px);
+  letter-spacing: 0.04em;
+  color: var(--copper);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.numero-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════
+   8. PROCESO
+   ═══════════════════════════════════════════ */
+.proceso {
+  padding: clamp(80px, 12vw, 140px) 0;
+}
+
+.proceso-steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.proceso-steps::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 40px;
+  right: 40px;
+  height: 1px;
+  border-top: 1px dashed var(--copper-translucent);
+}
+
+@media (max-width: 768px) {
+  .proceso-steps {
+    flex-direction: column;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .proceso-steps::before {
+    top: 0;
+    bottom: 0;
+    left: 20px;
+    right: auto;
+    width: 1px;
+    height: auto;
+    border-top: none;
+    border-left: 1px dashed var(--copper-translucent);
+  }
+}
+
+.paso {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  padding: 0 12px;
+}
+
+@media (max-width: 768px) {
+  .paso {
+    text-align: left;
+    padding-left: 52px;
+  }
+}
+
+.paso-circle {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--copper);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--copper);
+  background: var(--bg);
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .paso-circle {
+    margin: 0 0 12px;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}
+
+.paso-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0.15em;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.paso-desc {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════
+   9. TESTIMONIOS
+   ═══════════════════════════════════════════ */
+.testimonios {
+  padding: clamp(80px, 12vw, 140px) 0;
+  background: var(--bg-darker);
+}
+
+.testimonios-intro {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: var(--copper);
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.testimonios-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .testimonios-grid { grid-template-columns: 1fr; }
+}
+
+.testimonio-card {
+  position: relative;
+  padding: 32px 0;
+}
+
+.testimonio-quote-mark {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: 80px;
+  line-height: 1;
+  color: var(--copper);
+  opacity: 0.3;
+  margin-bottom: -16px;
+}
+
+.testimonio-text {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--silver);
+  line-height: 1.8;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.testimonio-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.testimonio-initial {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--copper);
+  background: var(--bg-card-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--copper);
+}
+
+.testimonio-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.testimonio-role {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════
+   10. CTA FINAL
+   ═══════════════════════════════════════════ */
+.cta-final {
+  position: relative;
+  padding: clamp(100px, 15vw, 180px) 0;
+  overflow: hidden;
+}
+
+.cta-final-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.3);
+  background-attachment: fixed;
+}
+
+.cta-final-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(8, 8, 8, 0.7);
+}
+
+.cta-final-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.cta-final-title {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: clamp(36px, 6vw, 64px);
+  letter-spacing: 0.1em;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  line-height: 1.05;
+}
+
+.cta-final-subtitle {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 15px;
+  color: var(--text);
+  margin-bottom: 48px;
+}
+
+.form-reserva {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 420px;
+  margin: 0 auto 32px;
+}
+
+.form-reserva input,
+.form-reserva select {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--copper-faint);
+  padding: 14px 0;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--white);
+  outline: none;
+  width: 100%;
+  border-radius: 0;
+  -webkit-appearance: none;
+}
+
+.form-reserva input::placeholder {
+  color: #4A4A4A;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.form-reserva select {
+  color: #4A4A4A;
+  cursor: pointer;
+}
+
+.form-reserva select option {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.form-reserva input:focus,
+.form-reserva select:focus {
+  border-bottom-color: var(--copper);
+}
+
+.btn-reservar {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--copper);
+  border: none;
+  padding: 18px 48px;
+  cursor: pointer;
+  transition: opacity 0.3s, transform 0.3s;
+  display: inline-block;
+  width: 100%;
+  max-width: 420px;
+}
+
+.btn-reservar:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* ═══════════════════════════════════════════
+   11. FOOTER
+   ═══════════════════════════════════════════ */
+.footer {
+  padding: clamp(60px, 8vw, 100px) 0 40px;
+  background: var(--bg);
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: 0.2em;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 48px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 900px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+.footer-col-title {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.5em;
+  color: var(--copper);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.footer-col p,
+.footer-col a {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.8;
+  display: block;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover {
+  color: var(--copper);
+}
+
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.footer-social a {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(184, 150, 90, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.footer-social a:hover {
+  border-color: var(--copper);
+  background: rgba(184, 150, 90, 0.08);
+}
+
+.footer-social svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--text);
+  fill: none;
+  stroke-width: 1.5;
+  transition: stroke 0.3s;
+}
+
+.footer-social a:hover svg {
+  stroke: var(--copper);
+}
+
+.footer-sep {
+  color: var(--copper);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.5em;
+  margin: 32px 0;
+}
+
+.footer-copy {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 11px;
+  color: #4A4A4A;
+  margin-bottom: 12px;
+}
+
+.footer-tagline {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* ═══════════════════════════════════════════
+   WHATSAPP FLOAT
+   ═══════════════════════════════════════════ */
+.whatsapp-float {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 900;
+  width: 52px;
+  height: 52px;
+  background: var(--copper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s, opacity 0.3s;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.whatsapp-float.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.08);
+}
+
+.whatsapp-float svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--bg);
+}
+
+/* ═══════════════════════════════════════════
+   LOADING SCREEN
+   ═══════════════════════════════════════════ */
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-text {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: 28px;
+  letter-spacing: 0.3em;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.loader-bar {
+  width: 120px;
+  height: 1px;
+  background: rgba(184, 150, 90, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.loader-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--copper);
+  animation: loadBar 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes loadBar {
+  to { width: 100%; }
+}
+
+/* ═══════════════════════════════════════════
+   MOBILE OPTIMIZATIONS
+   ═══════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .hero {
+    min-height: 100svh;
+    height: 100svh;
+  }
+  .hero-content {
+    padding: 0 16px 100px;
+  }
+  .hero-tag {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    margin-bottom: 24px;
+  }
+  .hero-title {
+    font-size: clamp(28px, 14vw, 42px);
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+  }
+  .hero-subtitle {
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+  .hero-ctas {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  .btn-outline,
+  .btn-solid {
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+    padding: 14px 24px;
+  }
+  .scroll-indicator {
+    bottom: 24px;
+  }
+  .statement {
+    padding: 60px 0;
+  }
+  .statement-quote {
+    font-size: clamp(24px, 10vw, 36px);
+  }
+  .servicio-card {
+    padding: 24px 20px;
+  }
+  .servicio-name {
+    font-size: 22px;
+  }
+  .maestro-card {
+    padding: 24px 20px;
+  }
+  .maestro-img {
+    max-width: 200px;
+  }
+  .filosofia-list li {
+    font-size: 13px;
+    padding: 12px 0;
+  }
+  .paso {
+    padding-left: 48px;
+  }
+  .cta-final {
+    padding: 80px 0;
+  }
+  .form-reserva input,
+  .form-reserva select {
+    font-size: 16px;
+  }
+  .footer-grid {
+    gap: 28px;
+  }
+  .hamburger {
+    padding: 12px;
+  }
+  .mobile-menu a {
+    font-size: 28px;
+  }
+  .whatsapp-float {
+    bottom: 16px;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-title {
+    font-size: clamp(24px, 12vw, 28px);
+  }
+  .nav-logo-main {
+    font-size: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-text">DIGLOX</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor-dot" id="cursor"></div>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-main">DIGLOX</span>
+      <span class="nav-logo-sub">— BARBER —</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicios">SERVICIOS</a></li>
+      <li><a href="#maestros">MAESTROS</a></li>
+      <li><a href="#filosofia">FILOSOFÍA</a></li>
+      <li><a href="#reserva" class="nav-cta">RESERVAR TURNO</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#servicios" onclick="closeMobile()">SERVICIOS</a>
+  <a href="#maestros" onclick="closeMobile()">MAESTROS</a>
+  <a href="#filosofia" onclick="closeMobile()">FILOSOFÍA</a>
+  <a href="#reserva" onclick="closeMobile()">RESERVA</a>
+</div>
+
+<!-- HERO — VIDEO DE FONDO -->
+<section class="hero" id="hero">
+  <video class="hero-bg-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1585747860019-8901a572b6c8?w=1920&q=80">
+    <source src="https://assets.mixkit.co/videos/43236/43236-720.mp4" type="video/mp4">
+    <!--
+      ╔══════════════════════════════════════════════════════╗
+      ║  REEMPLAZA la URL de arriba con tu propio video.     ║
+      ║  Videos gratuitos de barbería en:                     ║
+      ║  • https://www.pexels.com/search/barber/videos/      ║
+      ║  • https://mixkit.co/free-videos/barber/             ║
+      ║  • https://pixabay.com/videos/search/barber/         ║
+      ╚══════════════════════════════════════════════════════╝
+    -->
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-tag reveal">— THE GROOMING ATELIER —</span>
+    <h1 class="hero-title reveal reveal-delay-1">
+      THE CUT<br>IS THE<br>STATEMENT.
+    </h1>
+    <p class="hero-subtitle reveal reveal-delay-2">Where craft becomes identity.</p>
+    <div class="hero-ctas reveal reveal-delay-3">
+      <a href="#servicios" class="btn-outline">VER SERVICIOS</a>
+      <a href="#reserva" class="btn-solid">RESERVAR AHORA</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">SCROLL</span>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement leather-texture" id="statement">
+  <div class="container">
+    <span class="section-number reveal">01</span>
+    <blockquote class="statement-quote reveal reveal-delay-1">
+      "NOT A HAIRCUT.<br>A RITUAL."
+    </blockquote>
+    <p class="statement-text reveal reveal-delay-2">
+      DIGLOX BARBER es el espacio donde la tradición del barbero clásico se fusiona con la precisión del diseño contemporáneo. Cada visita es un protocolo. Cada corte, una declaración.
+    </p>
+    <span class="copper-line reveal reveal-delay-3"></span>
+  </div>
+</section>
+
+<hr class="copper-line-animated" data-line>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+  <div class="container">
+    <span class="section-label reveal">— SERVICIOS —</span>
+    <div class="servicios-grid">
+
+      <div class="servicio-card reveal reveal-delay-1">
+        <span class="servicio-num">01</span>
+        <h3 class="servicio-name">CORTE CLÁSICO</h3>
+        <p class="servicio-desc">Tijera y peine. Técnica tradicional con acabado de precisión quirúrgica.</p>
+        <div class="servicio-bottom">
+          <span class="servicio-price">DESDE 25 €</span>
+          <span class="servicio-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="servicio-card reveal reveal-delay-2">
+        <span class="servicio-num">02</span>
+        <h3 class="servicio-name">FADE & TAPER</h3>
+        <p class="servicio-desc">Degradados de ingeniería. Transiciones milimétricas de máquina a navaja.</p>
+        <div class="servicio-bottom">
+          <span class="servicio-price">DESDE 28 €</span>
+          <span class="servicio-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="servicio-card reveal reveal-delay-3">
+        <span class="servicio-num">03</span>
+        <h3 class="servicio-name">ARREGLO DE BARBA</h3>
+        <p class="servicio-desc">Esculpido de barba con navaja caliente, aceites esenciales y toalla vapor.</p>
+        <div class="servicio-bottom">
+          <span class="servicio-price">DESDE 18 €</span>
+          <span class="servicio-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="servicio-card reveal reveal-delay-4">
+        <span class="servicio-num">04</span>
+        <h3 class="servicio-name">AFEITADO CON NAVAJA</h3>
+        <p class="servicio-desc">El ritual completo: espuma caliente, navaja de filo, after-shave artesanal.</p>
+        <div class="servicio-bottom">
+          <span class="servicio-price">DESDE 22 €</span>
+          <span class="servicio-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="servicio-card reveal reveal-delay-5">
+        <span class="servicio-num">05</span>
+        <h3 class="servicio-name">DISEÑO DE LÍNEAS</h3>
+        <p class="servicio-desc">Geometría capilar. Líneas de perfilado que definen tu estructura facial.</p>
+        <div class="servicio-bottom">
+          <span class="servicio-price">DESDE 15 €</span>
+          <span class="servicio-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="servicio-card reveal reveal-delay-6">
+        <span class="servicio-num">06</span>
+        <h3 class="servicio-name">PACK GROOMING COMPLETO</h3>
+        <p class="servicio-desc">Corte + barba + afeitado + tratamiento capilar. La experiencia definitiva.</p>
+        <div class="servicio-bottom">
+          <span class="servicio-price">DESDE 55 €</span>
+          <span class="servicio-arrow">→</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="copper-line-animated" data-line>
+
+<!-- MAESTROS -->
+<section class="maestros" id="maestros">
+  <div class="container">
+    <span class="section-label reveal">— MAESTROS —</span>
+    <div class="maestros-grid">
+
+      <div class="maestro-card reveal reveal-delay-1">
+        <img
+          src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80&webp=1"
+          alt="Maestro barbero"
+          class="maestro-img"
+          loading="lazy"
+        >
+        <h3 class="maestro-name">MARCOS RIVERA</h3>
+        <span class="maestro-spec">— FADE SPECIALIST —</span>
+        <p class="maestro-exp">12 años de experiencia</p>
+      </div>
+
+      <div class="maestro-card reveal reveal-delay-2">
+        <img
+          src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80&webp=1"
+          alt="Maestro barbero"
+          class="maestro-img"
+          loading="lazy"
+        >
+        <h3 class="maestro-name">ADRIÁN VEGA</h3>
+        <span class="maestro-spec">— CLASSIC CUT MASTER —</span>
+        <p class="maestro-exp">9 años de experiencia</p>
+      </div>
+
+      <div class="maestro-card reveal reveal-delay-3">
+        <img
+          src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80&webp=1"
+          alt="Maestro barbero"
+          class="maestro-img"
+          loading="lazy"
+        >
+        <h3 class="maestro-name">DANIEL OROZCO</h3>
+        <span class="maestro-spec">— BEARD ARCHITECT —</span>
+        <p class="maestro-exp">7 años de experiencia</p>
+      </div>
+
+    </div>
+    <p class="maestro-quote reveal reveal-delay-4">"Hands that don't lie."</p>
+  </div>
+</section>
+
+<hr class="copper-line-animated" data-line>
+
+<!-- FILOSOFÍA -->
+<section class="filosofia" id="filosofia">
+  <div class="container">
+    <div class="filosofia-inner">
+      <div>
+        <span class="section-number reveal">02</span>
+        <h2 class="statement-quote reveal reveal-delay-1" style="font-size:clamp(28px,4vw,48px); text-align:left;">
+          PRECISION<br>IS NOT<br>OPTIONAL.
+        </h2>
+        <ul class="filosofia-list">
+          <li class="reveal reveal-delay-2">Herramientas de barbería profesional alemana</li>
+          <li class="reveal reveal-delay-3">Productos de grooming de autor: Layrite, Uppercut, Captain Fawcett</li>
+          <li class="reveal reveal-delay-4">Ambiente sin ruido — música seleccionada, sin pantallas de TV</li>
+          <li class="reveal reveal-delay-5">Cita previa exclusiva — sin esperas</li>
+          <li class="reveal reveal-delay-6">Consulta de estilo incluida en cada servicio</li>
+        </ul>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <img
+          src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=80&webp=1"
+          alt="Tijeras profesionales sobre paño oscuro"
+          class="filosofia-img"
+          loading="lazy"
+        >
+        <p class="filosofia-cierre">"El detalle es la diferencia."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="copper-line-animated" data-line>
+
+<!-- NÚMEROS -->
+<section class="numeros" id="numeros">
+  <div class="container">
+    <span class="section-label reveal">— EN NÚMEROS —</span>
+    <div class="numeros-grid">
+      <div class="reveal reveal-delay-1">
+        <div class="numero-val" data-count="6200" data-prefix="+" data-suffix="">0</div>
+        <div class="numero-label">CORTES REALIZADOS</div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="numero-val" data-count="9" data-prefix="" data-suffix="">0</div>
+        <div class="numero-label">AÑOS EN EL OFICIO</div>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <div class="numero-val" data-count="100" data-prefix="" data-suffix="%">0</div>
+        <div class="numero-label">CITA CON MAESTRO ASIGNADO</div>
+      </div>
+      <div class="reveal reveal-delay-4">
+        <div class="numero-val" data-count="4" data-prefix="" data-suffix="">0</div>
+        <div class="numero-label">BARBEROS ESPECIALISTAS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="copper-line-animated" data-line>
+
+<!-- PROCESO -->
+<section class="proceso" id="proceso">
+  <div class="container">
+    <span class="section-label reveal">— EL RITUAL —</span>
+    <div class="proceso-steps">
+      <div class="paso reveal reveal-delay-1">
+        <div class="paso-circle">01</div>
+        <h4 class="paso-title">RESERVA ONLINE</h4>
+        <p class="paso-desc">Elige tu maestro, horario y servicio. Sin llamadas.</p>
+      </div>
+      <div class="paso reveal reveal-delay-2">
+        <div class="paso-circle">02</div>
+        <h4 class="paso-title">CONSULTA DE ESTILO</h4>
+        <p class="paso-desc">Analizamos tu estructura facial y estilo personal.</p>
+      </div>
+      <div class="paso reveal reveal-delay-3">
+        <div class="paso-circle">03</div>
+        <h4 class="paso-title">EL RITUAL</h4>
+        <p class="paso-desc">Precisión artesanal. Herramientas de élite. Silencio.</p>
+      </div>
+      <div class="paso reveal reveal-delay-4">
+        <div class="paso-circle">04</div>
+        <h4 class="paso-title">SALIDA IMPECABLE</h4>
+        <p class="paso-desc">Acabado final, producto aplicado y espejo de revisión.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="copper-line-animated" data-line>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios" id="testimonios">
+  <div class="container">
+    <p class="testimonios-intro reveal">— LO QUE DICEN —</p>
+    <div class="testimonios-grid">
+      <div class="testimonio-card reveal reveal-delay-1">
+        <div class="testimonio-quote-mark">"</div>
+        <p class="testimonio-text">
+          No es una barbería. Es un lugar donde entras siendo uno y sales siendo otro. La atención al detalle es obsesiva. Cada visita supera la anterior.
+        </p>
+        <div class="testimonio-author">
+          <div class="testimonio-initial">R</div>
+          <div>
+            <div class="testimonio-name">ROBERTO M.</div>
+            <div class="testimonio-role">— CLIENTE HABITUAL —</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonio-card reveal reveal-delay-2">
+        <div class="testimonio-quote-mark">"</div>
+        <p class="testimonio-text">
+          Llevo años buscando un sitio donde entiendan que un corte no es solo pelo. Es identidad. En DIGLOX lo saben desde el primer segundo que entras.
+        </p>
+        <div class="testimonio-author">
+          <div class="testimonio-initial">A</div>
+          <div>
+            <div class="testimonio-name">ANDRÉS L.</div>
+            <div class="testimonio-role">— CLIENTE HABITUAL —</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="copper-line-animated" data-line>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="reserva">
+  <img
+    src="https://images.unsplash.com/photo-1634302086887-13b4b4d4b617?w=1920&q=80&webp=1"
+    alt="Interior barbería premium — silla de cuero y cromo"
+    class="cta-final-bg"
+    loading="lazy"
+  >
+  <div class="cta-final-overlay"></div>
+  <div class="cta-final-content container">
+    <h2 class="cta-final-title reveal">YOUR LOOK.<br>YOUR RULES.</h2>
+    <p class="cta-final-subtitle reveal reveal-delay-1">Reserva tu turno. Sin esperas. Sin compromisos.</p>
+    <form class="form-reserva reveal reveal-delay-2" id="reservaForm">
+      <input type="text" name="nombre" placeholder="NOMBRE COMPLETO" required autocomplete="name">
+      <input type="tel" name="telefono" placeholder="TELÉFONO" required autocomplete="tel">
+      <select name="servicio" required>
+        <option value="" disabled selected>SELECCIONAR SERVICIO</option>
+        <option value="corte-clasico">CORTE CLÁSICO — 25 €</option>
+        <option value="fade-taper">FADE & TAPER — 28 €</option>
+        <option value="arreglo-barba">ARREGLO DE BARBA — 18 €</option>
+        <option value="afeitado-navaja">AFEITADO CON NAVAJA — 22 €</option>
+        <option value="diseno-lineas">DISEÑO DE LÍNEAS — 15 €</option>
+        <option value="pack-completo">PACK GROOMING COMPLETO — 55 €</option>
+      </select>
+    </form>
+    <button type="button" class="btn-reservar reveal reveal-delay-3" id="btnReservar">
+      RESERVAR MI TURNO
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-logo">DIGLOX</div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-col-title">DIRECCIÓN</div>
+        <p>Calle Gran Vía 42, 2ª Planta</p>
+        <p>28013 Madrid, España</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">HORARIOS</div>
+        <p>LUN — VIE &nbsp; 10:00 — 20:00</p>
+        <p>SÁB &nbsp; 09:00 — 15:00</p>
+        <p>DOM &nbsp; CERRADO</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">SÍGUENOS</div>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+          </a>
+          <a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20reservar%20un%20turno%20en%20Diglox%20Barber." aria-label="WhatsApp" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-sep">— — —</div>
+    <p class="footer-copy">© 2025 DIGLOX BARBER — THE GROOMING ATELIER. TODOS LOS DERECHOS RESERVADOS.</p>
+    <p class="footer-tagline">"Crafted for those who take pride in the details."</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a
+  href="https://wa.me/34600000000?text=Hola%2C%20quiero%20reservar%20un%20turno%20en%20Diglox%20Barber."
+  class="whatsapp-float"
+  id="whatsappFloat"
+  target="_blank"
+  rel="noopener"
+  aria-label="Reservar por WhatsApp"
+>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ── LOADER ── */
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      document.getElementById('loader').classList.add('hidden');
+    }, 2000);
+  });
+
+  /* ── CUSTOM CURSOR ── */
+  const cursor = document.getElementById('cursor');
+  let mouseX = 0, mouseY = 0;
+  let cursorX = 0, cursorY = 0;
+
+  document.addEventListener('mousemove', function(e) {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function animateCursor() {
+    cursorX += (mouseX - cursorX) * 0.15;
+    cursorY += (mouseY - cursorY) * 0.15;
+    cursor.style.left = cursorX + 'px';
+    cursor.style.top = cursorY + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  const hoverTargets = document.querySelectorAll('a, button, .servicio-card, select, input');
+  hoverTargets.forEach(function(el) {
+    el.addEventListener('mouseenter', function() { cursor.classList.add('hovering'); });
+    el.addEventListener('mouseleave', function() { cursor.classList.remove('hovering'); });
+  });
+
+  /* ── NAV SCROLL ── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 80) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  });
+
+  /* ── HAMBURGER ── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', function() {
+    hamburger.classList.toggle('active');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+
+  function closeMobile() {
+    hamburger.classList.remove('active');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  window.closeMobile = closeMobile;
+
+  /* ── SCROLL REVEAL ── */
+  const revealElements = document.querySelectorAll('.reveal');
+  const lineElements = document.querySelectorAll('[data-line]');
+
+  const observerOptions = {
+    threshold: 0.15,
+    rootMargin: '0px 0px -40px 0px'
+  };
+
+  const revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  revealElements.forEach(function(el) {
+    revealObserver.observe(el);
+  });
+
+  lineElements.forEach(function(el) {
+    revealObserver.observe(el);
+  });
+
+  /* ── COUNTER UP ── */
+  const counters = document.querySelectorAll('[data-count]');
+
+  const counterObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var el = entry.target;
+        var target = parseInt(el.getAttribute('data-count'));
+        var prefix = el.getAttribute('data-prefix') || '';
+        var suffix = el.getAttribute('data-suffix') || '';
+        var duration = 2000;
+        var start = 0;
+        var startTime = null;
+
+        function step(timestamp) {
+          if (!startTime) startTime = timestamp;
+          var progress = Math.min((timestamp - startTime) / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          var current = Math.floor(eased * target);
+          el.textContent = prefix + current.toLocaleString('es-ES') + suffix;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = prefix + target.toLocaleString('es-ES') + suffix;
+          }
+        }
+        requestAnimationFrame(step);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(function(el) {
+    counterObserver.observe(el);
+  });
+
+  /* ── WHATSAPP FLOAT VISIBILITY ── */
+  var waFloat = document.getElementById('whatsappFloat');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > window.innerHeight * 0.5) {
+      waFloat.classList.add('visible');
+    } else {
+      waFloat.classList.remove('visible');
+    }
+  });
+
+  /* ── RESERVA FORM → WHATSAPP ── */
+  document.getElementById('btnReservar').addEventListener('click', function() {
+    var nombre = document.querySelector('[name="nombre"]').value.trim();
+    var telefono = document.querySelector('[name="telefono"]').value.trim();
+    var servicio = document.querySelector('[name="servicio"]').value;
+
+    if (!nombre || !telefono || !servicio) {
+      alert('Por favor, completa todos los campos.');
+      return;
+    }
+
+    var servicioText = document.querySelector('[name="servicio"] option:checked').textContent;
+    var msg = 'Hola, quiero reservar un turno en DIGLOX BARBER.\n\n' +
+              'Nombre: ' + nombre + '\n' +
+              'Teléfono: ' + telefono + '\n' +
+              'Servicio: ' + servicioText;
+
+    var encoded = encodeURIComponent(msg);
+    window.open('https://wa.me/34600000000?text=' + encoded, '_blank');
+  });
+
+  /* ── SMOOTH SCROLL for anchor links ── */
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>
